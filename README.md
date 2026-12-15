@@ -36,6 +36,8 @@ Use the search box in **Settings** to find each option. Most are already set for
 
 **Seeing 60 in the settings?** Leave it there. The patch aims for **40 FPS × 3 = 120 displayed FPS**. Press **F9** while driving to see how it’s running.
 
+**Getting about 60 FPS while driving?** Open the launcher in your **VODKA 120** folder. Under **Settings → Folders**, check that **VODKA core** points to `vodka-water60.exe` in that folder. Then check that **Frame generation** is set to **DLSS 3×**.
+
 ## Which update should I choose?
 
 - **Update with patch** keeps the 120 FPS limiter and diagnostics. If the button is greyed out, keep playing your current version and check again later.
