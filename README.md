@@ -1,45 +1,83 @@
 # VODKA 120
 
-Unofficial Windows build of [skuza-oss/vodka v0.7.5](https://github.com/skuza-oss/vodka/tree/926b76cb0a931daeb6f8bf04cd99907f4ff2f1cf) with a real-frame limiter, local timing reports and a choice of stock or patched updates. This project is independent of upstream.
+[**Download VODKA 120 for Windows**](https://github.com/stemz-oss/vodka-120/releases/latest/download/vodka-120-win64.zip) · [Release notes and checksums](https://github.com/stemz-oss/vodka-120/releases/latest)
 
-**[Download the Windows ZIP](https://github.com/stemz-oss/vodka-120/releases/latest/download/vodka-120-win64.zip)** · [Release notes and hashes](https://github.com/stemz-oss/vodka-120/releases/latest)
+This unofficial version of [VODKA](https://github.com/skuza-oss/vodka) aims for **120 FPS** using DLSS frame generation. You need your own game files. You can play without GitHub Desktop or Python.
 
-## First launch
+## First-time setup
 
-1. Extract the entire ZIP into a **new writable folder**. Keep any existing VODKA installation intact. Leave the executable names and portable marker in place.
-2. Run **vodka-launcher.exe**. Select your own game folder and choose your actual display resolution. The selected core should be **vodka-water60.exe**. Use a supported Windows x64 CPU with AVX2 and a compatible NVIDIA RTX GPU.
-3. Under **System → Get Runtimes**, install the required Direct3D, DLSS, Streamline and controller components. **RTX 50 series** users can leave MFG Unlocker off. Older cards need working 3× DLSS frame generation support for this target. Check the runtime and driver prompts for your device.
-4. For existing progress, use VODKA's save import from a backup into the new portable profile. Saves are separate by default. Check the selected slot before starting.
-5. Prepare shaders using **Full**, then press **Play**. Start with DLSS Quality. Keep experimental Frame Warp and neural rendering off for an initial comparison.
+**Already playing VODKA?** Close the game. In your old launcher, choose **Saves → Back up now** if available, then close the launcher.
 
-No game data, personal settings, prebuilt game caches, save files, optional runtime DLLs or trainer are bundled. You supply your own game files. Python is optional.
+1. Right-click `vodka-120-win64.zip` → **Extract All**. Pick a **new folder** so your old version stays intact.
+2. Open **`vodka-launcher.exe`** in the new folder.
+3. Click **Choose folder** and select the folder containing `game_scarlett_master.exe`. If asked to **Locate core**, select `vodka-water60.exe` in the new VODKA folder.
+4. Under **Bring your saves**, choose your old install, check the date and click **Import**. Starting fresh? Choose **Skip**.
+5. At **Prepare shaders**, click **Later**. Open **System → Runtimes** and click **Install recommended**. Skip this if everything is already verified.
+6. Check the settings below. Click the arrow next to **Play** and choose **Prepare & play**. Give it a few minutes the first time.
 
-## What 120 means
+**Next time**, open `vodka-launcher.exe` and click **Play**.
 
-The runner asks for DLSS upscaling, 3× frame generation and Reflex. The title target stays at 60 Hz. After Reflex the limiter spaces eligible frame starts by at least 25 ms. One real frame plus two generated frames can yield about 120 output FPS. It cannot guarantee 120 FPS or 120 simulation updates. A slow frame resets the schedule so the next frame does not have to catch up.
+**Missing saves?** Open **Saves → Pick folder** and select your old save folder or backup. After importing, progress in the two installations stays separate.
 
-If the runtime steps down to 2× the limiter uses 30 real FPS for a 60 FPS output target. When frame generation is paused, this limiter disengages. Launch from the supplied launcher for the 40 × 3 profile. Some picture controls are overridden by this build.
+## RTX 5080 and ultrawide settings
 
-## Updating
+Use the search box in **Settings** to find each option. Most are already set for you.
 
-The launcher checks [upstream releases](https://github.com/skuza-oss/vodka/releases) and looks for the matching release tag here.
+| Setting | What to choose |
+| --- | --- |
+| Resolution | Match **Windows Settings → System → Display → Display resolution**. |
+| Ultrawide | **3440 × 1440** works automatically. Turn **Ultrawide** on if your resolution is missing. |
+| DLSS | **Quality**. Try **Balanced** if driving feels choppy. |
+| Frame generation | **DLSS 3×** |
+| Frame generation unlocker | **Off**. RTX 50 series cards already support 3×. |
+| Reflex | **On** |
+| Shader preparation | **Full** |
+| Frame Warp and Neural Rendering | Leave both **Off** for your first drive. |
 
-- **Update without patch** installs the verified official build in a new Stock/vX.Y.Z folder and opens its launcher. It keeps the patched installation available. The stock copy uses this portable profile's save folder, settings and configured mod and binding paths. Its shader cache is separate. Plugins installed next to the patched executable stay there.
-- **Update with patch** becomes available when this repository has a matching stable release with both the ZIP and checksums. Reopen the 120 launcher and check for updates again if you used stock first. A failed patch check stops the patched update.
+**Seeing 60 in the settings?** Leave it there. The patch aims for **40 FPS × 3 = 120 displayed FPS**. Press **F9** while driving to see how it’s running.
 
-New upstream releases need a separate port, build, test and publication. Patches are never applied automatically to an unfamiliar executable. Stock and patched copies sharing a profile should be used one at a time. Back up saves before switching versions.
+## Which update should I choose?
 
-## Diagnostics
+- **Update with patch** keeps the 120 FPS limiter and diagnostics. If the button is greyed out, keep playing your current version and check again later.
+- **Update without patch** opens the official version in a separate `Stock` folder. It shares your VODKA 120 saves. To return to the patch, close the official launcher and open `vodka-launcher.exe` in your VODKA 120 folder.
 
-Frame stage and pacing CSVs are written under **logs**. To analyse them with Python 3.11 or later, run these from the installation folder.
+## More information
+
+<details>
+<summary>How the limiter works and what happens during updates</summary>
+
+The game target stays at 60 Hz. The limiter waits at least 25 ms between frame starts and resets after a late frame. DLSS can add two frames per rendered frame. Actual performance varies.
+
+If the driver drops to 2×, the limiter targets 30 rendered FPS for about 60 displayed FPS. The limiter pauses when frame generation pauses. This build overrides some picture settings. It requires a compatible NVIDIA RTX GPU and a Windows x64 CPU with AVX2.
+
+Each [official VODKA release](https://github.com/skuza-oss/vodka/releases) needs a matching patch. The launcher checks the tag, ZIP and checksum. If verification fails, the update stops.
+
+The official copy under `Stock/vX.Y.Z` shares this profile's save folder, settings and configured mod and binding paths. It has its own shader cache. Plugins beside the patched executable stay there. Back up your saves before switching versions and run only one copy at a time.
+
+</details>
+
+<details>
+<summary>Optional performance logs and troubleshooting</summary>
+
+If you notice a stutter, note what you were doing and roughly when it happened. Look in the `logs` folder for the latest `flow-` and `water-` CSV files. These stay on your PC and can grow during long sessions.
+
+To analyse the last 90 seconds with Python 3.11 or later, run these commands from the installation folder.
 
 ~~~powershell
 python report/report.py --last 90
 python report/paced_report.py --last 90
 ~~~
 
-The pacing report estimates output from continuous Streamline queries. It excludes transitions. It cannot verify monitor scanout or game-clock speed. For optional GPU sampling, close the launcher after initial setup and run **python performance.py** instead. The helper samples the first NVIDIA RTX device while a matching runner is active. It stops waiting after the launcher exits or 20 idle minutes. Logs remain on the local machine and can grow during long sessions.
+The pacing report estimates output from continuous Streamline queries. It excludes transitions and cannot measure monitor scanout or game-clock speed.
+
+For optional GPU logging, close the launcher after setup and run `python performance.py`. It samples the first NVIDIA RTX device while the game runs. It stops waiting when the launcher closes or after 20 idle minutes.
+
+</details>
 
 ## Source and licence
 
-See [BUILD-120.md](BUILD-120.md) for the paired Windows build and verification steps, [UPSTREAM.md](UPSTREAM.md) for upstream documentation and [LICENSE](LICENSE) for GPL-3.0-or-later. The complete corresponding source for each release is available from its tag. Upstream copyrights and third-party notices are preserved. Changes in this fork on 15 December 2026 cover pacing, diagnostics, launch defaults and update handling.
+Based on [VODKA v0.7.5](https://github.com/skuza-oss/vodka/tree/926b76cb0a931daeb6f8bf04cd99907f4ff2f1cf). This independent build adds frame pacing, diagnostics, launch defaults and update choices. Changes dated 15 December 2026.
+
+[Build instructions](BUILD-120.md) · [Original VODKA guide](UPSTREAM.md) · [GPL-3.0-or-later licence](LICENSE)
+
+Each release tag includes the corresponding source. Upstream copyrights and third-party notices are preserved. The ZIP excludes game files, saves, personal settings, game caches, optional runtime DLLs and trainers.
