@@ -9,6 +9,7 @@ mod hardware;
 mod instance;
 mod mods;
 mod pcsetup;
+mod performance;
 mod platform;
 mod process;
 mod quick_play;
@@ -714,6 +715,7 @@ fn main() {
             start_process,
             stop_process,
             diagnostics::build_diagnostics,
+            performance::export_performance,
             runtime_status,
             runtimes::open_runtime_folder,
             first_run::resolve_game_path,

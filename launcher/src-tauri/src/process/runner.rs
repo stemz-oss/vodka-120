@@ -347,7 +347,14 @@ impl Runner {
             .duration_since(UNIX_EPOCH)
             .unwrap_or_default()
             .as_secs();
+        #[cfg(windows)]
+        let monitor = (output.status.kind == Kind::Play)
+            .then(|| crate::performance::sensors::prepare(&command))
+            .flatten();
         let mut running = crate::platform::RunningChild::spawn(command, &mut output.installation)?;
+        // Dropping the sender on every exit path ends sampling.
+        #[cfg(windows)]
+        let sampling = monitor.and_then(|m| m.start(running.child.id()));
         // The Unix wrapper's PID cannot identify a guest crash record.
         let pid = if !crate::platform::WRAPPED {
             running.child.id()
@@ -414,6 +421,12 @@ impl Runner {
                     if minimize_window && let Some(window) = output.app.get_webview_window("main") {
                         let _ = window.minimize();
                     }
+                }
+                #[cfg(windows)]
+                if let Some(sender) = &sampling
+                    && let Some(sizes) = crate::performance::sensors::sizes(&line.text)
+                {
+                    let _ = sender.try_send(sizes);
                 }
                 diagnostics.observe(output.status.kind, line, &lower);
                 if crate::platform::WRAPPED && output.status.kind == Kind::Shaders {

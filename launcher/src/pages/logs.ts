@@ -1,3 +1,4 @@
+import { invoke } from '@tauri-apps/api/core'
 import { copyDiagnostics, reportIssue, type DiagnosticLogLine, type DiagnosticStatus } from '../api/diagnostics'
 import { backendText } from '../backend-text'
 import { icons, launchFields } from '../controls'
@@ -176,7 +177,8 @@ let pendingFrame: number | undefined
 
 function renderLogActions(): string {
   return `<div class="console-actions log-header-actions">
-    <button type="button" class="btn sm primary" data-action="copy-diagnostics">${icons.copy}<span>${tx('Copy diagnostics')}</span></button>
+    <button type="button" class="btn sm primary" data-action="export-performance" title="Save the latest drive, settings and hardware readings locally. Nothing is uploaded.">${icons.download}<span>${tx('Export Performance Report')}</span></button>
+    <button type="button" class="btn sm" data-action="copy-diagnostics">${icons.copy}<span>${tx('Copy diagnostics')}</span></button>
     <button type="button" class="btn sm" data-action="open-logs">${icons.folder}<span>${tx('Open Logs Folder')}</span></button>
   </div>`
 }
@@ -367,6 +369,23 @@ let diagnosticsError: typeof state.notice
 
 async function runLogAction(name: string, triggerBtn?: HTMLButtonElement): Promise<void> {
   switch (name) {
+    case 'export-performance': {
+      if (!triggerBtn || triggerBtn.disabled) return
+      triggerBtn.disabled = true
+      triggerBtn.setAttribute('aria-busy', 'true')
+      try {
+        setNotice('Creating a local ZIP of the latest drive…')
+        const name = await invoke<string>('export_performance')
+        setNotice(`Saved ${name} in Logs. Share this ZIP manually.`, false, [{ label: 'Open Logs Folder', action: 'open-logs' }])
+        await invoke<void>('open_logs').catch(() => {}) // The ZIP is still available if Explorer fails.
+      } catch (error) {
+        setNotice(error, true)
+      } finally {
+        triggerBtn.disabled = false
+        triggerBtn.removeAttribute('aria-busy')
+      }
+      break
+    }
     case 'copy-diagnostics':
     case 'report-issue':
       el('diagnostics-toast')?.remove()

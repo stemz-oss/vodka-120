@@ -137,6 +137,7 @@ export default {
   "Check Logs for mods that failed to load.": "Yüklenemeyen modları Günlükler bölümünde kontrol edin.",
   "The game closed unexpectedly": "Oyun beklenmedik şekilde kapandı",
   "Problems": "Sorunlar",
+  "Export Performance Report": "Performans raporunu dışa aktar",
   "Copy diagnostics": "Tanılama verilerini kopyala",
   "Log filter": "Günlük filtresi",
   "Filter lines…": "Satırları filtrele…",

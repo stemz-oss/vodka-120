@@ -139,6 +139,7 @@ export default {
   "Check Logs for mods that failed to load.": "로그에서 불러오지 못한 모드를 확인하세요.",
   "The game closed unexpectedly": "게임이 예기치 않게 종료되었습니다",
   "Problems": "문제",
+  "Export Performance Report": "성능 보고서 내보내기",
   "Copy diagnostics": "진단 정보 복사",
   "Log filter": "로그 필터",
   "Filter lines…": "줄 필터링…",

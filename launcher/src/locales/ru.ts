@@ -135,6 +135,7 @@ export default {
   "Check Logs for mods that failed to load.": "В разделе «Журналы» проверьте, какие моды не загрузились.",
   "The game closed unexpectedly": "Игра неожиданно закрылась",
   "Problems": "Проблемы",
+  "Export Performance Report": "Экспорт отчёта о производительности",
   "Copy diagnostics": "Копировать диагностику",
   "Log filter": "Фильтр журнала",
   "Filter lines…": "Фильтр строк…",

@@ -137,6 +137,7 @@ export default {
   "Check Logs for mods that failed to load.": "Controlla nei log quali mod non sono state caricate.",
   "The game closed unexpectedly": "Il gioco si è chiuso in modo imprevisto",
   "Problems": "Problemi",
+  "Export Performance Report": "Esporta rapporto prestazioni",
   "Copy diagnostics": "Copia dati diagnostici",
   "Log filter": "Filtro dei log",
   "Filter lines…": "Filtra righe…",

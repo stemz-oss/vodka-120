@@ -136,6 +136,7 @@ export default {
   "Check Logs for mods that failed to load.": "読み込みに失敗した MOD がないか「ログ」を確認してください。",
   "The game closed unexpectedly": "ゲームが予期せず終了しました",
   "Problems": "問題",
+  "Export Performance Report": "パフォーマンスレポートを出力",
   "Copy diagnostics": "診断情報をコピー",
   "Log filter": "ログのフィルター",
   "Filter lines…": "行を絞り込む…",

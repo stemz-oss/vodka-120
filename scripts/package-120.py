@@ -51,9 +51,15 @@ def build(official):
     with ZipFile(path) as archive:
         if archive.testzip() or len(archive.namelist()) != len(set(archive.namelist())):
             raise ValueError("Failed ZIP integrity check")
-    line = f"{sha256(path.read_bytes()).hexdigest()}  {path.name}\n"
-    (out / "SHA256SUMS.txt").write_text(line, encoding="ascii")
-    print(line.strip())
+    update = out / "vodka-120-launcher.zip"
+    with ZipFile(update, "w", ZIP_DEFLATED, compresslevel=6) as dest:
+        dest.writestr("vodka-launcher.exe", launcher)
+    with ZipFile(update) as archive:
+        if archive.namelist() != ["vodka-launcher.exe"] or archive.read("vodka-launcher.exe") != launcher:
+            raise ValueError("Launcher-only ZIP failed verification")
+    sums = "".join(f"{sha256(item.read_bytes()).hexdigest()}  {item.name}\n" for item in (path, update))
+    (out / "SHA256SUMS.txt").write_text(sums, encoding="ascii")
+    print(sums.strip())
 
 
 if __name__ == "__main__":

@@ -38,6 +38,18 @@ Use the search box in **Settings** to find each option. Most are already set for
 
 **Getting about 60 FPS while driving?** Open the launcher in your **VODKA 120** folder. Under **Settings → Folders**, check that **VODKA core** points to `vodka-water60.exe` in that folder. Then check that **Frame generation** is set to **DLSS 3×**.
 
+## Send a performance report
+
+**Already on VODKA 120 v0.7.5?** Close the game and launcher. [Download the launcher update](https://github.com/stemz-oss/vodka-120/releases/download/v0.7.5-r2/vodka-120-launcher.zip) and replace only `vodka-launcher.exe` in your **VODKA 120** folder. The in-app updater checks for newer game runner versions, so this launcher-only revision needs a manual install.
+
+1. Open the updated launcher, click **Play** and reproduce the stutter. Quit the game soon afterwards.
+2. In the launcher, click **Logs → Export Performance Report**.
+3. A folder opens. Send the newest **`VODKA-Performance-….zip`** to the person helping you. Mention what you were doing and roughly how long before quitting it happened.
+
+The ZIP covers up to the last five minutes of the latest run. It includes frame timings, current graphics settings, hardware, driver and available sensor readings. New drives record GPU load, clocks, temperature, power, RAM, Windows power plan and the last DLSS feature dimensions. Older drives may have fewer readings.
+
+Nothing is uploaded automatically. The report excludes saves, game files, raw logs and personal folder paths. You can open it to review the contents before sharing.
+
 ## Which update should I choose?
 
 - **Update with patch** keeps the 120 FPS limiter and diagnostics. If the button is greyed out, keep playing your current version and check again later.
@@ -72,7 +84,7 @@ python report/paced_report.py --last 90
 
 The pacing report estimates output from continuous Streamline queries. It excludes transitions and cannot measure monitor scanout or game-clock speed.
 
-For optional GPU logging, close the launcher after setup and run `python performance.py`. It samples the first NVIDIA RTX device while the game runs. It stops waiting when the launcher closes or after 20 idle minutes.
+The updated launcher samples the first NVIDIA RTX device during play. For analysis, extract the performance ZIP and point the scripts at the extracted CSV files. The older `performance.py` wrapper is optional.
 
 </details>
 

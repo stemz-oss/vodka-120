@@ -138,6 +138,7 @@ export default {
   "Check Logs for mods that failed to load.": "请在“日志”中查看哪些模组加载失败。",
   "The game closed unexpectedly": "游戏意外退出",
   "Problems": "问题",
+  "Export Performance Report": "导出性能报告",
   "Copy diagnostics": "复制诊断信息",
   "Log filter": "日志筛选器",
   "Filter lines…": "筛选行…",

@@ -199,6 +199,23 @@ fn report(
     count: usize,
     hw: &hardware::Hardware,
 ) -> String {
+    let mut text = system_report(config, base, hw);
+    let scrub = Redactor::new(&config.paths, base);
+    let crash = history
+        .last_crash()
+        .and_then(|c| serde_json::to_string(c).ok());
+    let _ = writeln!(
+        text,
+        "Last Play failure (current session): {}",
+        crash.map(|c| scrub.line(&c)).as_deref().unwrap_or("none")
+    );
+    history.append_logs(&mut text, &scrub, count);
+    text.truncate(text.floor_char_boundary(REPORT_BYTES));
+    text
+}
+
+// Used by the ZIP export as well. Never include log lines or crash text here.
+pub(crate) fn system_report(config: &Config, base: &Path, hw: &hardware::Hardware) -> String {
     let scrub = Redactor::new(&config.paths, base);
     let exe = &config.paths.larp_exe;
     let root = process::runtime_dir(exe).ok();
@@ -256,15 +273,5 @@ fn report(
     } else {
         text.push_str("unavailable\n");
     }
-    let crash = history
-        .last_crash()
-        .and_then(|c| serde_json::to_string(c).ok());
-    let _ = writeln!(
-        text,
-        "Last Play failure (current session): {}",
-        crash.map(|c| scrub.line(&c)).as_deref().unwrap_or("none")
-    );
-    history.append_logs(&mut text, &scrub, count);
-    text.truncate(text.floor_char_boundary(REPORT_BYTES));
     text
 }
