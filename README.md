@@ -2,7 +2,7 @@
 
 [**Download VODKA 120 for Windows**](https://github.com/stemz-oss/vodka-120/releases/latest/download/vodka-120-win64.zip) · [Release notes and checksums](https://github.com/stemz-oss/vodka-120/releases/latest)
 
-This unofficial version of [VODKA](https://github.com/skuza-oss/vodka) aims for **120 FPS** using DLSS frame generation. You need your own game files. You can play without GitHub Desktop or Python.
+This unofficial version of [VODKA](https://github.com/skuza-oss/vodka) aims for **120 FPS** using DLSS frame generation. You need your own game files.
 
 ## First-time setup
 
